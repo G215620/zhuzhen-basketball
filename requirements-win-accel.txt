@@ -1,0 +1,2 @@
+onnxruntime-directml==1.22.0
+flatbuffers==25.2.10

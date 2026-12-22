@@ -1,0 +1,39 @@
+{
+  "events": {
+    "chicagoSky_vs_seattleStorm_20240528": {
+      "periods": 14,
+      "fragments": 645,
+      "adjacent": 631,
+      "unchanged": 447,
+      "changes": 184
+    },
+    "naperville_kids_match_20240608": {
+      "periods": 7,
+      "fragments": 338,
+      "adjacent": 331,
+      "unchanged": 259,
+      "changes": 72
+    },
+    "naperville_little_kids_match_20240608": {
+      "periods": 7,
+      "fragments": 316,
+      "adjacent": 309,
+      "unchanged": 240,
+      "changes": 69
+    },
+    "naperville_youth_match_20240608": {
+      "periods": 4,
+      "fragments": 217,
+      "adjacent": 213,
+      "unchanged": 138,
+      "changes": 75
+    }
+  },
+  "total": {
+    "periods": 32,
+    "fragments": 1516,
+    "adjacent": 1484,
+    "unchanged": 1084,
+    "changes": 400
+  }
+}

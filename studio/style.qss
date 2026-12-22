@@ -1,0 +1,46 @@
+QWidget{color:#e9edf3;font:14px "Microsoft YaHei UI";background:transparent}
+QMainWindow,QDialog,QMessageBox,QMenu{background:#101216}
+QToolTip{color:white;background:#272c34;border:1px solid #3d4350;padding:6px}
+QFrame#header{background:#15181e;border-bottom:1px solid #2b2e35}
+QFrame#box{background:#1a1d24;border:1px solid #30343e;border-radius:16px}
+QFrame#row{background:#1a1d24;border-radius:10px}
+QFrame#line{background:#30343e}
+QLabel#title{font-size:24px;font-weight:700}
+QLabel#h2{font-size:17px;font-weight:600}
+QLabel#name{font-size:21px;font-weight:700}
+QLabel#caps{font-family:"Segoe UI";font-size:13px;font-weight:700;color:#a9acb6}
+QLabel#muted{font-size:13px;color:#a8afbe}
+QLabel#time{font-family:Consolas;font-size:14px;color:#d5d9e2}
+QLabel#live{font-size:13px;color:#65dfb6}
+QLabel#orange{color:#ff8257;font-size:13px;font-weight:bold}
+QPushButton{background:#272b34;color:#e6e8ee;border:1px solid #353b46;border-radius:8px;padding:8px 13px;font-weight:500}
+QPushButton:hover{background:#373d48}
+QPushButton:pressed{background:#171a1f}
+QPushButton#flat,QPushButton#nav{background:transparent;border:0;color:#aeb5c0;padding:7px 11px}
+QPushButton#flat:hover,QPushButton#nav:hover{color:white;background:#282d37}
+QPushButton#nav:checked{background:#332721;color:#ff895f;font-weight:700}
+QPushButton#tab{border:0;background:#252932;color:#b8bfcc;padding:8px 7px}
+QPushButton#tab:checked{background:#463029;color:#ff9267;font-weight:700}
+QPushButton#action{background:#ff703e;color:#181006;font-size:16px;border:none;font-weight:700;padding:12px 20px;border-radius:10px}
+QPushButton#action:hover{background:#ff885b}
+QPushButton#action:pressed{background:#ed5e32}
+QPushButton#action:disabled,QPushButton:disabled{color:#717985;background:#24262d}
+QLineEdit,QSpinBox,QComboBox{background:#101319;border:1px solid #383e49;border-radius:8px;min-height:23px;padding:6px 9px;selection-background-color:#ff703e}
+QLineEdit:focus,QSpinBox:focus,QComboBox:focus{border:1px solid #ff774a}
+QComboBox QAbstractItemView{background:#22262e;selection-background-color:#4c372e;border:1px solid #494f5d}
+QCheckBox{spacing:8px}
+QCheckBox::indicator{height:16px;width:16px;border-radius:5px;background:#101216;border:1px solid #444958}
+QCheckBox::indicator:checked{background:#ff7544;border:1px solid #ff7544;image:url(assets/tick.svg)}
+QSlider::groove:horizontal{background:#363944;height:5px;border-radius:2px}
+QSlider::sub-page:horizontal{background:#ff794c;border-radius:2px}
+QSlider::handle:horizontal{background:#fff;width:13px;margin:-4px 0;border-radius:6px}
+QScrollArea{border:0}
+QScrollBar:vertical{width:9px;background:transparent}
+QScrollBar::handle:vertical{background:#434955;min-height:22px;border-radius:4px}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0}
+QProgressBar{background:#363b41;border:0;height:4px;border-radius:2px}
+QProgressBar::chunk{background:#ff703e}
+
+QSpinBox::up-button,QSpinBox::down-button,QComboBox::drop-down{width:21px;border:none;background:transparent}
+QSpinBox::up-arrow{image:url(assets/up.svg);width:10px;height:7px}
+QSpinBox::down-arrow,QComboBox::down-arrow{image:url(assets/down.svg);width:10px;height:7px}

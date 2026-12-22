@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐帧 · 双机素材库</title>
+<style>
+*{box-sizing:border-box}body{color:#f3f5f9;background:#101216;font:15px/1.5 "Microsoft YaHei UI",sans-serif;max-width:1440px;margin:auto;padding:26px 4vw}
+header,nav,.bar,.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:19px;border-bottom:1px solid #323743;margin-bottom:26px}
+b{color:#ff8052}h1{font-size:23px;margin:0}span,small,p{color:#a9b4c5}header span,.title small{margin-left:auto}h2{margin:0;font-size:19px}button,select{font:inherit;background:#272c35;color:white;padding:9px 15px;border-radius:9px;border:1px solid #39404d;cursor:pointer}
+select{max-width:100%}button:hover{background:#353d4e}#play{background:#ff7947;color:#151515;font-weight:700;min-width:94px}article{background:#1b1e25;border:1px solid #323743;border-radius:14px;padding:16px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}video{display:block;aspect-ratio:4/3;object-fit:contain;width:100%;background:black;border-radius:9px;margin-top:12px}
+.bar{margin-top:18px}input{flex:1;accent-color:#ff7845;min-width:100px}a{color:#ff976d;text-decoration:none}code{font-size:14px;color:#d5dce5}footer{border-top:1px solid #343844;margin-top:22px;padding-top:17px;color:#a6acb8;font-size:13px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}article{margin-top:5px}header span{margin:0}body{padding:15px}}
+</style>
+<header><img src="mark.svg" width="39" alt=""><h1>逐帧　双机素材库</h1><span id="stats"></span></header>
+<nav><select id="filter" aria-label="场次"><option value="">全部素材</option><option value="APIDIS">职业比赛</option><option value="shots">有投篮标注</option><option value="EPFL">球队训练</option></select><select id="clip" aria-label="选择片段"></select>
+<button id="prev">上一组</button><button id="next">下一组</button><span id="num"></span></nav>
+<div class="grid">
+<article><div class="title"><h2><b>A</b>　<span id="c1"></span></h2><small><a id="a1">打开原片 ↗</a></small></div><video muted playsinline preload="auto" id="v1"></video></article>
+<article><div class="title"><h2><b style="color:#6ad9f7">B</b>　<span id="c2"></span></h2><small><a id="a2">打开原片 ↗</a></small></div><video muted playsinline preload="auto" id="v2"></video></article>
+</div>
+<div class="bar"><button id="play">同步播放</button><input id="seek" aria-label="同步进度" type="range" min="0" max="10" step=".04" value="0"><code id="time">0.00 / 10 s</code><button id="back">−1 帧</button><button id="forth">+1 帧</button></div>
+<p id="info"></p><nav id="events"></nav><p id="err" role="status"></p>
+<footer>双机剪辑　选择同一文件夹的 A.mp4 与 B.mp4，时差填 <b>0</b> 秒。两路均无声，按同一时间轴导出。<br>APIDIS 依据两台相机记录的采集时间重采样，EPFL 使用同步帧号。多组短片来自同一职业场次及同一次球队训练，不能按组数统计比赛场次。<br><a href="https://ispgroup.gitlab.io/code/apidis/">APIDIS / UCLouvain</a>　·　<a href="https://www.epfl.ch/labs/cvlab/data/data-pom-index-php/">CVLab / EPFL</a>　仅用于非商业视频处理研究，演示请注明 APIDIS 等原始来源并核实许可。</footer>
+<script>
+const data=__PAIRS__, $=id=>document.getElementById(id), a=$('v1'),b=$('v2'),pick=$('clip'),seek=$('seek');
+let rows=[],rev=0;
+$('stats').textContent=data.length+' 组   /   '+2*data.length+' 个视频　·　25 fps';
+function stop(){a.pause();b.pause();$('play').textContent='同步播放'}
+function load(i){
+stop();rev++;i=(i+rows.length)%rows.length;pick.selectedIndex=i;const [id,event,t,x,y,p,q,d,tags,events]=rows[i];
+$('c1').textContent='机位 '+x;$('c2').textContent='机位 '+y;
+a.src=$('a1').href=p;b.src=$('a2').href=q;seek.value=0;$('time').textContent='0.00 / 10 s';$('num').textContent=(i+1)+' / '+rows.length;
+$('info').textContent=p.slice(0,-5)+'　·　'+(event=='EPFL'?'训练录像起点 '+t+'，按帧号同步':'采集时间 '+t+'，95% 的帧对记录时差 ≤ '+d+' ms');
+const nav=$('events');nav.replaceChildren();
+if(events.length){
+nav.append('APIDIS 原标注 · 点击提前 2 秒定位');
+for(const [s,label,score] of events){
+const btn=document.createElement('button');
+btn.textContent=s.toFixed(2)+' 秒　'+label+(score===''?'':'（'+score+' 分）');
+btn.onclick=()=>jump(s-2);nav.append(btn)
+}}
+$('err').textContent='';
+}
+function refresh(){rows=data.filter(r=>$('filter').value==='shots'?r[9].some(e=>e[2]!==''):(!$('filter').value||r[1]==$('filter').value));pick.replaceChildren(...rows.map(r=>new Option(r[0]+'　'+(r[1]=='APIDIS'?'职业比赛':'球队训练')+'　'+r[2]+(r[8]?'　'+r[8]:''))));load(0)}
+function jump(t){stop();a.currentTime=b.currentTime=Math.min(9.96,Math.max(0,t));tick()}
+function tick(){if(!a.paused&&Math.abs(a.currentTime-b.currentTime)>.055&&b.readyState>=2&&!b.seeking)b.currentTime=a.currentTime;seek.value=a.currentTime;$('time').textContent=a.currentTime.toFixed(2)+' / 10 s'}
+async function play(){if(!a.paused)return stop();let key=rev;if(a.currentTime>=9.96)jump(0);b.currentTime=a.currentTime;try{await Promise.all([a.play(),b.play()]);if(key==rev)$('play').textContent='暂停'}catch(e){if(key==rev){stop();$('err').textContent='无法播放，请检查浏览器的本地视频权限，或直接打开原片。'}}}
+pick.onchange=()=>load(pick.selectedIndex);$('filter').onchange=refresh;$('prev').onclick=()=>load(pick.selectedIndex-1);$('next').onclick=()=>load(pick.selectedIndex+1);
+$('play').onclick=play;$('forth').onclick=()=>jump(a.currentTime+.04);$('back').onclick=()=>jump(a.currentTime-.04);seek.oninput=()=>jump(+seek.value);
+a.onended=b.onended=stop;a.onclick=b.onclick=play;setInterval(tick,50);refresh();
+</script></html>

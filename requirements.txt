@@ -1,0 +1,5 @@
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+imageio-ffmpeg==0.6.0
+PySide6-Essentials==6.8.3
+shiboken6==6.8.3

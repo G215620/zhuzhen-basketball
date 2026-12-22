@@ -1,0 +1,37 @@
+[
+  {
+    "file": "video_2.mp4",
+    "sha256": "dbfc6d7ccc143c33666203679188fad98b27d605f71a38172c7e3ef49136c3d3",
+    "url": "https://raw.githubusercontent.com/abdullahtarek/basketball_analysis/main/input_videos/video_2.mp4"
+  },
+  {
+    "file": "video_3.mp4",
+    "sha256": "c2c55952afe76fa3e633752597f14b7a6659a67608abd6a27741e39ac62a3a73",
+    "url": "https://raw.githubusercontent.com/abdullahtarek/basketball_analysis/main/input_videos/video_3.mp4"
+  },
+  {
+    "file": "-8FLF-osZmA.mp4",
+    "sha256": "ef44bb61c34b2e3040ed83a45cab436224a9a7ef88b2f9a1541782f827819f83",
+    "url": "https://raw.githubusercontent.com/brettfazio/CVBallTracking/main/sample_data/-8FLF-osZmA.mp4"
+  },
+  {
+    "file": "1LdhIsz6INQ.mp4",
+    "sha256": "09eb1c6e2a1b85ffe0cd75bdd1f86970d93fca26c8b5b9f841ff3db5449e5258",
+    "url": "https://raw.githubusercontent.com/brettfazio/CVBallTracking/main/sample_data/1LdhIsz6INQ.mp4"
+  },
+  {
+    "file": "cardiac_kemba.mp4",
+    "sha256": "e181494f0709f3151033db6ca0d5ec394044bec856df4a30fc7a0282e3f1d0ac",
+    "url": "https://raw.githubusercontent.com/brettfazio/CVBallTracking/main/sample_data/cardiac_kemba.mp4"
+  },
+  {
+    "file": "euroball_pass.mp4",
+    "sha256": "2c6c47ec7f6a00f1326dcdb6d7a11dd92abb9b775f29fbf23a39adb6b3121dd0",
+    "url": "https://raw.githubusercontent.com/brettfazio/CVBallTracking/main/sample_data/euroball_pass.mp4"
+  },
+  {
+    "file": "lebron_on_court.mp4",
+    "sha256": "a7fbb2eb9a565a9e4b9063955ddc7c2a871d6c7085004fc9b38471e6cfd436e0",
+    "url": "https://raw.githubusercontent.com/brettfazio/CVBallTracking/main/sample_data/lebron_on_court.mp4"
+  }
+]
